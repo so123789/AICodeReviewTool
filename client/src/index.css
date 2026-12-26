@@ -106,6 +106,32 @@ input, textarea, select {
   font-family: inherit;
 }
 
+/* Native dropdown list: follow the theme (fixes washed-out options in dark mode) */
+:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-theme="light"] { color-scheme: light; }
+
+select option {
+  background: var(--bg2);
+  color: var(--text);
+  padding: 8px 12px;
+}
+
+select option:checked,
+select option:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+@keyframes toastProgress {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0); }
+}
+
+@keyframes toastPop {
+  from { opacity: 0; transform: translateY(12px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
 input:focus, textarea:focus, select:focus {
   border-color: var(--primary);
   box-shadow: 0 0 0 3px var(--primary-dim);
